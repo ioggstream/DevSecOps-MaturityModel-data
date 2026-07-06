@@ -92,6 +92,18 @@ Build and Deployment:
         major changes, which are automatically used in an image used might break the
         functionality.
       measure: Pinning of artifacts ensure that changes are performed only when intended.
+      description: |-
+        Artifact pinning consists in referencing supply chain dependencies
+        via specific, immutable, revision numbers - such as commit hashes - in container images,
+        packages (e.g, uv.lock for python), and github actions.
+
+        Since remote repositories can be compromised, a simple version pinning (i.e., v22.04)
+        may not provide sufficient guarantees, given that the remote tag could be replaced
+        with a malicious one.
+
+        Artifact pinning can be implemented together with a "cooldown" policy,
+        to provide a sufficient time frame for assessing the sanity of recently published packages
+        (i.e., see yarn's `minimumReleaseAge`, or dependabot's `cooldown.default-days`). 
       comment:
         The usage of pinning requires a good processes for patching. Therefore,
         choose this activity wisely.
